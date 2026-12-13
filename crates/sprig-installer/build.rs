@@ -17,9 +17,8 @@ fn check_payload(manifest_dir: &Path) {
         if len == 0 {
             panic!(
                 "installer payload {} is missing or empty. Run scripts/build.ps1 from the \
-                 repository root; it builds sprig-app and copies sprig.exe and \
-                 WebView2Loader.dll into crates/sprig-installer/payload/ before building \
-                 the installer.",
+                 repository root, then copy dist/sprig.exe and dist/WebView2Loader.dll \
+                 into crates/sprig-installer/payload/ and build the installer again.",
                 path.display()
             );
         }
