@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sprig-core",
+    "crates/sprig-engine",
+    "crates/sprig-ext",
+    "crates/sprig-app",
+    "crates/sprig-installer",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+sprig-core = { path = "crates/sprig-core" }
+sprig-engine = { path = "crates/sprig-engine" }
+sprig-ext = { path = "crates/sprig-ext" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wry = "=0.57"
+winit = "0.30"
+webview2-com = "0.39"
+windows = "0.62"
+windows-core = "0.62"
+
+# winit 0.30.13 deadlocks when the taskbar is re-created (TaskbarCreated) and sends a message back
+# during it. third_party/winit-0.30.13 is that release with the lock fixed (see its event_loop.rs).
+[patch.crates-io]
+winit = { path = "third_party/winit-0.30.13" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+opt-level = "s"
+strip = true

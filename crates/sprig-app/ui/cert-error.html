@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connection is not private</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  :root { --fg: #1b1b1b; --muted: #5f5f5f; --bg: #fff; --card: #fafafa; --border: #e0e0e0; --accent: #0067c0; --danger: #c42b1c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #f3f3f3; --muted: #aaa; --bg: #202020; --card: #2a2a2a; --border: #3a3a3a; --accent: #60cdff; --danger: #ff99a4; }
+  }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--fg); font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; }
+  main { width: min(560px, calc(100vw - 48px)); }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 8px; color: var(--danger); }
+  p { margin: 0 0 12px; color: var(--muted); }
+  code { color: var(--fg); word-break: break-all; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 16px 0; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  button { font: inherit; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); padding: 6px 14px; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #000; } }
+  #proceed { margin-left: auto; background: none; border: none; color: var(--muted); text-decoration: underline; padding: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>This connection is not private</h1>
+  <p>Sprig could not confirm that <strong id="host"></strong> is the site it says it is. Anyone on the network could read or change what you send.</p>
+  <div class="card"><code id="reason"></code></div>
+  <div class="row">
+    <button class="primary" id="back">Go back</button>
+    <button id="proceed">Continue to the site anyway</button>
+  </div>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const url = q.get('url') || '', host = q.get('host') || '', status = Number(q.get('status') || 0);
+  // COREWEBVIEW2_WEB_ERROR_STATUS values for certificate problems.
+  const reasons = {
+    1: 'The certificate was issued for a different site name.',
+    2: 'The certificate has expired or is not yet valid.',
+    3: 'The site asked for a client certificate that is not valid.',
+    4: 'The certificate was revoked.',
+    5: 'The certificate is not valid. It may be self-signed or issued by an authority this computer does not trust.',
+  };
+  document.getElementById('host').textContent = host;
+  document.getElementById('reason').textContent = reasons[status] || ('Certificate error ' + status + ' for ' + url);
+  const post = (m) => window.ipc.postMessage(JSON.stringify(m));
+  document.getElementById('back').onclick = () => post({ cmd: 'back' });
+  document.getElementById('proceed').onclick = () => post({ cmd: 'cert-proceed', host, url });
+</script>
+</body>
+</html>

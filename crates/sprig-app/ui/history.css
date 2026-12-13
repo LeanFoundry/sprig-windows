@@ -1,0 +1,25 @@
+html, body { height: 100%; margin: 0; background: var(--page); }
+body { font-size: 13px; overflow-y: auto; }
+#wrap { max-width: 860px; margin: 0 auto; padding: 28px 24px 48px; }
+#head { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 1; padding: 12px 0; background: var(--page); }
+#head h1 { margin: 0; font-size: 18px; font-weight: 600; }
+#find { flex: 1; max-width: 420px; height: 32px; border-radius: 16px; padding: 0 14px; border: 1px solid var(--hairline); background: var(--card); color: var(--ink); user-select: text; -webkit-user-select: text; }
+#find:focus { outline: none; border-color: var(--accent-line); }
+#bar { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.day { margin: 18px 0 6px 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; }
+.hrow { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 8px 0 12px; }
+.hrow + .hrow { border-top: 1px solid var(--hairline); }
+.hrow:hover { background: var(--hover); }
+.hrow.sel { background: var(--accent-soft); }
+.hrow input { margin: 0; flex: none; }
+.hrow .time { width: 64px; flex: none; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.hrow .av { width: 18px; height: 18px; border-radius: 4px; flex: none; display: grid; place-items: center; font-size: 11px; font-weight: 600; color: #fff; }
+.hrow a { flex: 1; min-width: 0; display: flex; gap: 8px; align-items: baseline; color: var(--ink); text-decoration: none; overflow: hidden; white-space: nowrap; }
+.hrow a .t { overflow: hidden; text-overflow: ellipsis; }
+.hrow a .u { color: var(--faint); font-size: 12px; overflow: hidden; text-overflow: ellipsis; flex: 1 1 0; min-width: 60px; }
+.hrow a:hover .t { text-decoration: underline; }
+.hrow .ibtn { width: 28px; height: 28px; color: var(--muted); visibility: hidden; }
+.hrow:hover .ibtn, .hrow .ibtn:focus-visible { visibility: visible; }
+.empty { padding: 48px 16px; color: var(--muted); text-align: center; }
+#more { display: block; margin: 16px auto 0; }

@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Sprig bookmarks",
+  "version": "1.0.0",
+  "description": "Lets Sprig add imported bookmarks to the browser's bookmark store.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3Cy5iIMo3wL3IE/UUqeNY1ibYrIFuZyIvd9Inepr+4uJDQ7alh/3AfCGqicvCfxcETV2hvrb0sxWF9+JUHwGXfNptqmH59SLudn3LD5/dYTMKDbesPI6AJp62Qrdfq9uVMxg10wfbrkXjiBUkvG4sUEGkA3rdIWGk2neCUXQg2odC+Kv++BCl3GzTKoZ2cys1Pre7Da8Fd0sqVSYTlaJWWK4QEknRvnn+P4vo9VFfBI4+t8D91DsrTD6HJNYsGUhoBovhrb8ODW1gkz/J6lROffpVsg80Sz6GRm7OkfoEtqFMQlIEfKEKNZLFgPMSSCriKPcqYfZfUhbToiuhKe24QIDAQAB",
+  "permissions": ["bookmarks"]
+}
