@@ -36,6 +36,14 @@ A browsable guide with more screenshots is in [`docs/index.html`](docs/index.htm
 
 ## Install
 
+Download from the [Releases](../../releases) page:
+
+- `sprig-vX.Y.Z-windows-x64.zip`: portable `sprig.exe`, `WebView2Loader.dll`, license files.
+- `sprig-setup-vX.Y.Z.exe`: installer.
+- `SHA256SUMS`: checksums. In PowerShell, compare `(Get-FileHash <file>).Hash` with the file's line.
+
+The files are not code-signed, so Windows SmartScreen warns on first run: choose **More info**, then **Run anyway**.
+
 - **Portable:** put `sprig.exe` and `WebView2Loader.dll` in one folder and run `sprig.exe`. Data goes to `data\` next to the exe, or to `%LOCALAPPDATA%\Sprig` if that folder is not writable.
 - **Installer:** `sprig-setup.exe` installs per user into `%LOCALAPPDATA%\Programs\Sprig` and adds `uninstall.exe`. It needs no administrator rights.
 
@@ -107,6 +115,10 @@ python tests\test_split.py
 
 Each end-to-end test sets `SPRIG_PROBE=<world>`, which gives the app a throwaway data folder at `%LOCALAPPDATA%\Sprig (<world>)` and opens the test pipe `\\.\pipe\sprig-bench-<world>`. Your real data folder is never touched.
 
+## Releases
+
+Pushing a tag `vX.Y.Z` that matches `version` in `Cargo.toml` runs [`.github/workflows/release.yml`](.github/workflows/release.yml). It builds the browser and the installer, runs the unit tests, and publishes the zip, the installer and `SHA256SUMS` as a GitHub release. It needs no secrets.
+
 ## Repository layout
 
 | Path | Contents |
@@ -122,4 +134,4 @@ Each end-to-end test sets `SPRIG_PROBE=<world>`, which gives the app a throwaway
 
 ## License
 
-MIT. Sprig includes code adapted from evergreen-browser; see [NOTICE](NOTICE).
+MIT; see [LICENSE](LICENSE). Sprig includes code adapted from evergreen-browser; see [NOTICE](NOTICE).
