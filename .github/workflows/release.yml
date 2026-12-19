@@ -1,0 +1,73 @@
+# Pushing a tag vX.Y.Z builds Sprig and the installer and publishes them as a GitHub release.
+# The tag must match the workspace version in Cargo.toml. No secrets: the builds are unsigned.
+name: release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches Cargo.toml
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"$').Matches[0].Groups[1].Value
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match Cargo.toml version $version" }
+
+      - uses: msys2/setup-msys2@v2
+        id: msys2
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc
+
+      - name: Install the GNU Rust toolchain
+        run: |
+          "${{ steps.msys2.outputs.msys2-location }}\mingw64\bin" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+          rustup default stable-x86_64-pc-windows-gnu
+
+      - name: Build the browser
+        run: .\scripts\build.ps1
+
+      - name: Build the installer
+        run: |
+          Copy-Item dist\sprig.exe, dist\WebView2Loader.dll crates\sprig-installer\payload\
+          cargo build --release -p sprig-installer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Unit tests
+        run: |
+          cargo test --workspace
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package and checksum
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          New-Item -ItemType Directory release, "release\sprig-$tag-windows-x64" | Out-Null
+          Copy-Item dist\sprig.exe, dist\WebView2Loader.dll, LICENSE, NOTICE "release\sprig-$tag-windows-x64\"
+          Compress-Archive "release\sprig-$tag-windows-x64\*" "release\sprig-$tag-windows-x64.zip"
+          Copy-Item target\x86_64-pc-windows-gnu\release\sprig-setup.exe "release\sprig-setup-$tag.exe"
+          Push-Location release
+          $sums = Get-ChildItem -File | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name }
+          Set-Content SHA256SUMS -Value (($sums -join "`n") + "`n") -NoNewline -Encoding ascii
+          Get-Content SHA256SUMS
+          Pop-Location
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          gh release create $tag "release\sprig-$tag-windows-x64.zip" "release\sprig-setup-$tag.exe" release\SHA256SUMS `
+            --title "Sprig $tag" --generate-notes
