@@ -42,6 +42,7 @@ jobs:
 
       - name: Build the installer
         run: |
+          New-Item -ItemType Directory -Force crates\sprig-installer\payload | Out-Null
           Copy-Item dist\sprig.exe, dist\WebView2Loader.dll crates\sprig-installer\payload\
           cargo build --release -p sprig-installer
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
