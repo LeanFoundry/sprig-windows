@@ -4,7 +4,7 @@ Sprig is a small, keyboard-friendly web browser for Windows 11. It is written in
 
 ![Sprig with one tab: tabs, address field and window buttons share a single row](docs/images/minimal.webp)
 
-A browsable guide with more screenshots is in [`docs/index.html`](docs/index.html).
+Website: <https://leanfoundry.github.io/sprig-windows/>
 
 ## Features
 
@@ -131,6 +131,8 @@ Pushing a tag `vX.Y.Z` that matches `version` in `Cargo.toml` runs [`.github/wor
 | `third_party/winit-0.30.13` | winit 0.30.13 with a fix for a deadlock when the taskbar restarts |
 | `tests/` | End-to-end tests and their pipe client (`sprig_bench.py`) |
 | `scripts/build.ps1` | Release build into `dist\` |
+| `docs/images/` | Screenshots used in this README |
+| `.github/workflows/release.yml` | Release build for version tags |
 
 ## License
 
