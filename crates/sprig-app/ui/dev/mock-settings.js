@@ -23,7 +23,7 @@
       { id: 'abcdefghijklmnopabcdefghijklmnop', name: 'Dark Reader', version: '4.9.88', enabled: true, pinned: true, description: 'Dark mode for every website. Take care of your eyes.', permissions: ['storage', 'tabs', 'scripting', 'contextMenus'], host_permissions: ['<all_urls>'], options: true },
       { id: 'bcdefghijklmnopabcdefghijklmnopa', name: 'Password helper', version: '1.2.0', enabled: false, pinned: false, description: 'Fills in saved logins.', permissions: ['activeTab', 'storage'], host_permissions: [], options: false },
     ],
-    commands, version: '0.3.1', webview_version: '130.0.2849.80', data_dir: 'C:\\Users\\fajar\\AppData\\Local\\Sprig',
+    commands, version: '0.3.1', webview_version: '130.0.2849.80', data_dir: 'C:\\Users\\you\\AppData\\Local\\Sprig',
     default_browser: { default: false, here: false },
     apps: [{ id: 'whatsapp', name: 'WhatsApp', url: 'https://web.whatsapp.com/', space: 'personal', icon: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#25d366"/><text x="32" y="44" font-size="34" font-family="Segoe UI" font-weight="700" text-anchor="middle" fill="#fff">W</text></svg>') },
       { id: 'notes', name: 'Notes', url: 'https://notes.example.com/', space: 'work', icon: null }],

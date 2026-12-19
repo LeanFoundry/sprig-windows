@@ -37,7 +37,7 @@ fn compile_resources(manifest_dir: &Path) {
     println!("cargo:rerun-if-changed={}", manifest.display());
 
     let windres = find_on_path("windres.exe").unwrap_or_else(|| {
-        panic!("windres.exe is not on PATH; add the MinGW bin folder (D:\\App\\winlibs\\mingw64\\bin) to PATH")
+        panic!("windres.exe is not on PATH; add the MinGW-w64 bin folder to PATH")
     });
     // winres also runs ar; take MinGW's ar from the same folder, since PATH may list another ar
     // (MSYS or BusyBox) first that does not understand `ar rsc`.

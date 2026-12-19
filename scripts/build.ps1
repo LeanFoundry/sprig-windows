@@ -46,7 +46,7 @@ function Find-WebView2Loader {
 }
 
 if (-not (Get-Command windres.exe -ErrorAction SilentlyContinue)) {
-    throw 'windres.exe is not on PATH. Add the MinGW-w64 bin folder (for example D:\App\winlibs\mingw64\bin) to PATH.'
+    throw 'windres.exe is not on PATH. Add the MinGW-w64 bin folder (for example C:\mingw64\bin) to PATH.'
 }
 
 Push-Location $root
