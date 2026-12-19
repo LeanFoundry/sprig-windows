@@ -14,15 +14,20 @@ fn main() {
 /// exe. webview2-com-sys builds it into its own output folder; copy the newest x64 one.
 fn copy_loader() {
     let out = PathBuf::from(env::var("OUT_DIR").unwrap());
-    // OUT_DIR is <profile>/build/sprig-app-<hash>/out.
-    let Some(build_dir) = out.ancestors().nth(2) else { return };
-    let Some(profile_dir) = out.ancestors().nth(3) else { return };
-    let newest = fs::read_dir(build_dir)
+    // OUT_DIR is <profile>/build/sprig-app-<hash>/out, or <profile>/build/sprig-app/<hash>/out
+    // with the build-dir layout of Cargo 1.100 and later.
+    let Some(build_dir) = out.ancestors().find(|p| p.file_name().is_some_and(|n| n == "build")) else { return };
+    let Some(profile_dir) = build_dir.parent() else { return };
+    let dirs = |dir: &Path| fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.is_dir()).collect::<Vec<_>>();
+    let newest = dirs(build_dir)
         .into_iter()
-        .flatten()
-        .flatten()
-        .filter(|e| e.file_name().to_string_lossy().starts_with("webview2-com-sys-"))
-        .map(|e| e.path().join("out").join("x64").join("WebView2Loader.dll"))
+        .filter(|d| d.file_name().is_some_and(|n| n.to_string_lossy().starts_with("webview2-com-sys")))
+        .flat_map(|d| {
+            let mut outs = dirs(&d);
+            outs.push(d);
+            outs
+        })
+        .map(|d| d.join("out").join("x64").join("WebView2Loader.dll"))
         .filter_map(|p| Some((fs::metadata(&p).ok()?.modified().ok()?, p)))
         .max();
     match newest {

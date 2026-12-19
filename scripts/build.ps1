@@ -33,14 +33,14 @@ function Find-WebView2Loader {
     if (Test-Path -LiteralPath $beside) {
         return $beside
     }
-    $found = Get-ChildItem -Path (Join-Path $release 'build') -Directory -Filter 'webview2-com-sys-*' -ErrorAction SilentlyContinue |
-        ForEach-Object { Join-Path $_.FullName 'out\x64\WebView2Loader.dll' } |
-        Where-Object { Test-Path -LiteralPath $_ } |
-        Get-Item |
+    # build\webview2-com-sys-<hash>\out, or build\webview2-com-sys\<hash>\out from Cargo 1.100 on.
+    $found = Get-ChildItem -Path (Join-Path $release 'build') -Directory -Filter 'webview2-com-sys*' -ErrorAction SilentlyContinue |
+        Get-ChildItem -Recurse -Filter 'WebView2Loader.dll' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Directory.Name -eq 'x64' -and $_.Directory.Parent.Name -eq 'out' } |
         Sort-Object LastWriteTime -Descending |
         Select-Object -First 1
     if (-not $found) {
-        throw "WebView2Loader.dll was not found next to sprig.exe or under $release\build\webview2-com-sys-*\out\x64\"
+        throw "WebView2Loader.dll was not found next to sprig.exe or under $release\build\webview2-com-sys*"
     }
     return $found.FullName
 }
