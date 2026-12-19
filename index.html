@@ -8,150 +8,224 @@
 <meta property="og:title" content="Sprig: a small, keyboard-friendly browser for Windows 11">
 <meta property="og:description" content="Tabs, address and window buttons share one row. Written in Rust on WebView2; sprig.exe is about 2.5 MB.">
 <meta property="og:image" content="https://leanfoundry.github.io/sprig-windows/img/minimal.webp">
-<meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111412" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)" data-auto="#FAFAF7">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)" data-auto="#0F172A">
+<link rel="icon" href="icon.png" type="image/png">
+<script>try{var t=localStorage.getItem('sprig-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <nav class="bar" aria-label="Site">
-    <a class="brand" href="./" rel="home"><img src="icon.svg" alt="" width="22" height="25">Sprig</a>
-    <span class="links">
-      <a href="#tour">Tour</a>
+  <div class="bar">
+    <a class="brand" href="./" rel="home"><img src="icon.png" alt="" width="32" height="32">Sprig<span class="cursor" aria-hidden="true"></span></a>
+    <nav class="links" aria-label="Site">
+      <a href="#features">Features</a>
       <a href="#keys">Shortcuts</a>
       <a href="#install">Install</a>
       <a href="https://github.com/LeanFoundry/sprig-windows">Source</a>
-    </span>
-  </nav>
+    </nav>
+    <button type="button" class="theme" hidden>
+      <svg class="i-auto" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      <svg class="i-light" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      <svg class="i-dark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span class="vh">Theme: </span><span class="theme-label">Auto</span>
+    </button>
+  </div>
 </header>
 
+<div class="sheet">
 <main id="main">
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-h">
     <div class="pitch">
-      <h1>The page gets the window.</h1>
-      <p class="lede">Sprig is a free web browser for Windows 11. Tabs, address and window buttons share one row, and every shortcut can be rebound.</p>
+      <h1 id="hero-h">One row on top, the rest is page.</h1>
+      <p class="lede">Sprig is a free, keyboard-friendly web browser for Windows 11. Tabs, address and window buttons share a single row.</p>
       <div class="cta">
         <a class="button" href="https://github.com/LeanFoundry/sprig-windows/releases/latest">Download for Windows</a>
         <a class="quiet" href="#install">Install steps</a>
       </div>
-      <dl class="facts">
-        <div><dt>2.5 MB</dt><dd>sprig.exe, written in Rust</dd></div>
-        <div><dt>WebView2</dt><dd>the Edge engine Windows already has</dd></div>
-        <div><dt>MIT</dt><dd>open source license</dd></div>
-      </dl>
     </div>
     <figure class="shot hero-shot">
-      <img src="img/minimal.webp" width="1280" height="800" alt="Sprig with one tab open on a Wikipedia page. The tab, back, forward, reload, menu and window buttons sit in a single row above the page.">
+      <img src="img/minimal.webp" width="1280" height="800" fetchpriority="high" alt="Sprig with one tab open on a Wikipedia page. The tab, back, forward, reload, menu and window buttons sit in a single row above the page.">
     </figure>
   </section>
 
-  <section class="tour" id="tour" aria-labelledby="tour-h">
-    <h2 id="tour-h">Tour</h2>
+  <section id="features" aria-labelledby="features-h">
+    <h2 id="features-h">What is in the box</h2>
+    <div class="bento">
 
-    <article class="pair">
-      <div class="text">
-        <h3>Address inside the tab</h3>
-        <p>The active tab shows the page title. Click it or press <span class="k"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> and it turns into the address field, with a star to bookmark the page.</p>
-      </div>
-      <figure class="shot"><img src="img/address.webp" width="1280" height="800" loading="lazy" alt="The active tab opened as an address field showing https://rust-lang.org/, with a star at its right end."></figure>
-    </article>
+      <article class="tile pic t-card w4 r2">
+        <img src="img/address.webp" width="1280" height="800" loading="lazy" alt="The active tab opened as an address field showing https://rust-lang.org/, with a star at its right end.">
+        <div class="body">
+          <h3>Address inside the tab</h3>
+          <p>The active tab shows the page title. Click it or press <span class="k"><kbd>Ctrl</kbd><kbd>L</kbd></span> and it turns into the address field, with a star to bookmark the page.</p>
+        </div>
+      </article>
 
-    <article class="pair flip">
-      <div class="text">
-        <h3>Tabs that keep up</h3>
-        <p>Drag a tab to reorder it, or out of the strip into a new window. <span class="k"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span> switches in most-recent order, and <span class="k"><kbd>Ctrl</kbd>+<kbd>K</kbd></span> searches open tabs.</p>
-        <p>Tabs you have not used for 30 minutes sleep to free memory.</p>
-      </div>
-      <figure class="shot"><img src="img/tab-search.webp" width="1280" height="800" loading="lazy" alt="A tab search box over the page, listing six open tabs with their titles and addresses."></figure>
-    </article>
+      <article class="tile t-term w2">
+        <span class="chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span>
+        <h3>Keyboard first</h3>
+        <ul class="combos">
+          <li><span class="k"><kbd>Ctrl</kbd><kbd>T</kbd></span> new tab</li>
+          <li><span class="k"><kbd>Ctrl</kbd><kbd>W</kbd></span> close tab</li>
+          <li><span class="k"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>T</kbd></span> reopen tab</li>
+        </ul>
+        <p><a href="#keys">All shortcuts</a></p>
+      </article>
 
-    <article class="pair">
-      <div class="text">
-        <h3>Split view</h3>
-        <p>Show two tabs side by side in one window with <span class="k"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd></span>; <span class="k"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd></span> closes the split.</p>
-      </div>
-      <figure class="shot"><img src="img/split.webp" width="1280" height="800" loading="lazy" alt="The window split into two pages: rust-lang.org on the left and a GitHub repository on the right."></figure>
-    </article>
+      <article class="tile t-accent w2 size">
+        <p class="big">2.5 MB</p>
+        <p><code>sprig.exe</code>, written in Rust. Pages render in WebView2, the Edge engine Windows already has.</p>
+      </article>
 
-    <article class="pair flip">
-      <div class="text">
-        <h3>Light, dark or system</h3>
-        <p>Pick a theme in Settings. Darken a site's pages with <span class="k"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span>.</p>
-      </div>
-      <figure class="shot"><img src="img/dark.webp" width="1280" height="800" loading="lazy" alt="The tab strip and window buttons in the dark theme, above rust-lang.org."></figure>
-    </article>
+      <article class="tile pic t-card w3">
+        <img src="img/tab-search.webp" width="1280" height="800" loading="lazy" alt="A tab search box over the page, listing six open tabs with their titles and addresses.">
+        <div class="body">
+          <h3>Tabs that keep up</h3>
+          <p>Drag a tab to reorder it, or out of the strip into a new window. <span class="k"><kbd>Ctrl</kbd><kbd>Tab</kbd></span> switches in most-recent order, and <span class="k"><kbd>Ctrl</kbd><kbd>K</kbd></span> searches open tabs. Tabs you have not used for 30 minutes sleep to free memory.</p>
+        </div>
+      </article>
 
-    <article class="pair">
-      <div class="text">
-        <h3>Settings you can search</h3>
-        <p>Twelve sections, one search box. Shortcuts are rebound under Keyboard.</p>
-      </div>
-      <figure class="shot"><img src="img/settings.webp" width="1280" height="800" loading="lazy" alt="The Settings page in dark theme with a search box and sections from General to About; General shows default browser, search engine, restore tabs and spell check."></figure>
-    </article>
+      <article class="tile pic t-card w3">
+        <img src="img/split.webp" width="1280" height="800" loading="lazy" alt="The window split into two pages: rust-lang.org on the left and a GitHub repository on the right.">
+        <div class="body">
+          <h3>Split view</h3>
+          <p>Show two tabs side by side in one window with <span class="k"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></span>; <span class="k"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>W</kbd></span> closes the split.</p>
+        </div>
+      </article>
+
+      <article class="tile t-tint w2">
+        <span class="chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <h3>Site search</h3>
+        <p>Type <code>w</code>, <code>yt</code> or <code>gh</code>, a space and your query to search Wikipedia, YouTube or GitHub. Add your own keywords.</p>
+      </article>
+
+      <article class="tile t-card w2">
+        <span class="chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+        <h3>Spaces and profiles</h3>
+        <p>Spaces keep separate sets of tabs in one window (<span class="k"><kbd>Alt</kbd><kbd>1</kbd><span class="to">..</span><kbd>9</kbd></span>). Profiles keep separate settings, history, extensions and logins.</p>
+      </article>
+
+      <article class="tile t-bg w2">
+        <span class="chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
+        <h3>Web apps</h3>
+        <p>Install a site as an app with its own window, taskbar button and Start menu shortcut.</p>
+      </article>
+
+      <article class="tile t-tint w2">
+        <span class="chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 1 1 4 0v1h4a1 1 0 0 1 1 1v4h-1a2 2 0 1 0 0 4h1v4a1 1 0 0 1-1 1h-4v-1a2 2 0 1 0-4 0v1H6a1 1 0 0 1-1-1v-4h1a2 2 0 1 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></svg></span>
+        <h3>Chrome Web Store extensions</h3>
+        <p>Paste a store address or extension ID. Sprig offers uBlock Origin Lite once.</p>
+      </article>
+
+      <article class="tile pic t-card w4 r2">
+        <img src="img/settings.webp" width="1280" height="800" loading="lazy" alt="The Settings page in dark theme with a search box and sections from General to About; General shows default browser, search engine, restore tabs and spell check.">
+        <div class="body">
+          <h3>Settings you can search</h3>
+          <p>Twelve sections, one search box. Shortcuts are rebound under Keyboard.</p>
+        </div>
+      </article>
+
+      <article class="tile t-bg w2">
+        <span class="chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/></svg></span>
+        <h3>Privacy</h3>
+        <p>Copied links lose tracking parameters such as <code>utm_source</code>. Autoplay waits for your click. Site permissions are remembered per site.</p>
+      </article>
+
+      <article class="tile pic t-card w2 r2">
+        <img src="img/dark.webp" width="1280" height="800" loading="lazy" alt="The tab strip and window buttons in the dark theme, above rust-lang.org.">
+        <div class="body">
+          <h3>Light, dark or system</h3>
+          <p>Pick a theme in Settings. Darken a site's pages with <span class="k"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></span>.</p>
+        </div>
+      </article>
+
+      <article class="tile t-tint w2">
+        <span class="chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></span>
+        <h3>Import</h3>
+        <p>Bookmarks and history from Chrome, Edge, Brave, Vivaldi and Opera. Passwords stay where they are.</p>
+      </article>
+
+      <article class="tile t-bg w2">
+        <span class="chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5a1 1 0 0 1 1-1h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3a1 1 0 0 1-1-1z"/><path d="M22 5a1 1 0 0 0-1-1h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7a1 1 0 0 0 1-1z"/></svg></span>
+        <h3>Page tools</h3>
+        <p>Reader view: <span class="k"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>R</kbd></span>. Hide an element on a site: <span class="k"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd></span>.</p>
+      </article>
+
+      <article class="tile t-term w4">
+        <span class="chip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18"/><path d="m6 9 3 3-3 3M12 16h6"/></svg></span>
+        <h3>Automation</h3>
+        <p><code>--remote-debugging-port</code> lets Playwright and Puppeteer connect over the DevTools Protocol.</p>
+      </article>
+    </div>
   </section>
 
-  <section class="features" aria-labelledby="more-h">
-    <h2 id="more-h">Also in Sprig</h2>
-    <ul class="grid">
-      <li><h3>Site search</h3><p>Type <code>w</code>, <code>yt</code> or <code>gh</code>, a space and your query to search Wikipedia, YouTube or GitHub. Add your own keywords.</p></li>
-      <li><h3>Spaces and profiles</h3><p>Spaces keep separate sets of tabs in one window (<span class="k"><kbd>Alt</kbd>+<kbd>1</kbd>..<kbd>9</kbd></span>). Profiles keep separate settings, history, extensions and logins.</p></li>
-      <li><h3>Web apps</h3><p>Install a site as an app with its own window, taskbar button and Start menu shortcut.</p></li>
-      <li><h3>Chrome Web Store extensions</h3><p>Paste a store address or extension ID. Sprig offers uBlock Origin Lite once.</p></li>
-      <li><h3>Page tools</h3><p>Reader view: <span class="k"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></span>. Hide an element on a site: <span class="k"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd></span>.</p></li>
-      <li><h3>Privacy</h3><p>Copied links lose tracking parameters such as <code>utm_source</code>. Autoplay waits for your click. Site permissions are remembered per site.</p></li>
-      <li><h3>Import</h3><p>Bookmarks and history from Chrome, Edge, Brave, Vivaldi and Opera. Passwords stay where they are.</p></li>
-      <li><h3>Automation</h3><p><code>--remote-debugging-port</code> lets Playwright and Puppeteer connect over the DevTools Protocol.</p></li>
-    </ul>
-  </section>
-
-  <section class="keys" id="keys" aria-labelledby="keys-h">
-    <h2 id="keys-h">Keyboard shortcuts</h2>
-    <dl class="shortcuts">
-      <div><dt>New tab / window</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>T</kbd></span> / <span class="k"><kbd>Ctrl</kbd>+<kbd>N</kbd></span></dd></div>
-      <div><dt>Close tab / reopen closed tab</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>W</kbd></span> / <span class="k"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span></dd></div>
-      <div><dt>Address field</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>L</kbd></span></dd></div>
-      <div><dt>Search tabs</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>K</kbd></span></dd></div>
-      <div><dt>Recent tab</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span></dd></div>
-      <div><dt>Tab 1-8 / last</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>1</kbd>..<kbd>8</kbd></span> / <span class="k"><kbd>Ctrl</kbd>+<kbd>9</kbd></span></dd></div>
-      <div><dt>Space 1-9</dt><dd><span class="k"><kbd>Alt</kbd>+<kbd>1</kbd>..<kbd>9</kbd></span></dd></div>
-      <div><dt>Find in page</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>F</kbd></span></dd></div>
-      <div><dt>Bookmark / history</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>D</kbd></span> / <span class="k"><kbd>Ctrl</kbd>+<kbd>H</kbd></span></dd></div>
-      <div><dt>Settings</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>,</kbd></span></dd></div>
-      <div><dt>Zoom in / out / reset</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>=</kbd></span> / <span class="k"><kbd>Ctrl</kbd>+<kbd>-</kbd></span> / <span class="k"><kbd>Ctrl</kbd>+<kbd>0</kbd></span></dd></div>
-      <div><dt>Reload / hard reload</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>R</kbd></span> / <span class="k"><kbd>Ctrl</kbd>+<kbd>F5</kbd></span></dd></div>
+  <section id="keys" aria-labelledby="keys-h">
+    <div class="head">
+      <h2 id="keys-h">Keyboard shortcuts</h2>
+      <p class="try" hidden>Press keys on this page and they light up.</p>
+    </div>
+    <dl class="rows shortcuts">
+      <div><dt>New tab / window</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>T</kbd></span><span class="sep">/</span><span class="k"><kbd>Ctrl</kbd><kbd>N</kbd></span></dd></div>
+      <div><dt>Close tab / reopen closed tab</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>W</kbd></span><span class="sep">/</span><span class="k"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>T</kbd></span></dd></div>
+      <div><dt>Address field</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>L</kbd></span></dd></div>
+      <div><dt>Search tabs</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>K</kbd></span></dd></div>
+      <div><dt>Recent tab</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>Tab</kbd></span></dd></div>
+      <div><dt>Tab 1-8 / last</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>1</kbd><span class="to">..</span><kbd>8</kbd></span><span class="sep">/</span><span class="k"><kbd>Ctrl</kbd><kbd>9</kbd></span></dd></div>
+      <div><dt>Space 1-9</dt><dd><span class="k"><kbd>Alt</kbd><kbd>1</kbd><span class="to">..</span><kbd>9</kbd></span></dd></div>
+      <div><dt>Find in page</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>F</kbd></span></dd></div>
+      <div><dt>Bookmark / history</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>D</kbd></span><span class="sep">/</span><span class="k"><kbd>Ctrl</kbd><kbd>H</kbd></span></dd></div>
+      <div><dt>Settings</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>,</kbd></span></dd></div>
+      <div><dt>Zoom in / out / reset</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>=</kbd></span><span class="sep">/</span><span class="k"><kbd>Ctrl</kbd><kbd>-</kbd></span><span class="sep">/</span><span class="k"><kbd>Ctrl</kbd><kbd>0</kbd></span></dd></div>
+      <div><dt>Reload / hard reload</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>R</kbd></span><span class="sep">/</span><span class="k"><kbd>Ctrl</kbd><kbd>F5</kbd></span></dd></div>
       <div><dt>Full screen</dt><dd><span class="k"><kbd>F11</kbd></span></dd></div>
-      <div><dt>Quit</dt><dd><span class="k"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></span></dd></div>
+      <div><dt>Quit</dt><dd><span class="k"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Q</kbd></span></dd></div>
+      <div class="wide"><dt>Rebind</dt><dd>Change any shortcut in Settings &gt; Keyboard.</dd></div>
     </dl>
   </section>
 
-  <section class="install" id="install" aria-labelledby="install-h">
+  <section id="install" aria-labelledby="install-h">
     <h2 id="install-h">Install</h2>
-    <p>Sprig needs 64-bit Windows 11 (build 22000 or later) and the Microsoft Edge WebView2 Runtime, which Windows 11 includes.</p>
-    <ol class="steps">
-      <li>
+    <div class="bento install">
+      <article class="tile t-tint w4">
+        <h3>Requirements</h3>
+        <p>64-bit Windows 11 (build 22000 or later) and the Microsoft Edge WebView2 Runtime, which Windows 11 includes.</p>
+      </article>
+      <article class="tile t-card w2 get">
+        <h3>Latest release</h3>
+        <p><a class="button on-tile" href="https://github.com/LeanFoundry/sprig-windows/releases/latest">Download for Windows</a></p>
+      </article>
+
+      <article class="tile t-card w2 step">
+        <span class="num" aria-hidden="true">1</span>
         <h3>Download</h3>
         <p>From the <a href="https://github.com/LeanFoundry/sprig-windows/releases/latest">latest release</a>, take <code>sprig-setup-vX.Y.Z.exe</code> to install, or <code>sprig-vX.Y.Z-windows-x64.zip</code> to run without installing.</p>
-      </li>
-      <li>
+      </article>
+      <article class="tile t-card w2 step">
+        <span class="num" aria-hidden="true">2</span>
         <h3>Check the file</h3>
         <p>Compare its hash with the matching line in <code>SHA256SUMS</code>:</p>
         <pre><code>(Get-FileHash .\sprig-setup-vX.Y.Z.exe).Hash</code></pre>
-      </li>
-      <li>
+      </article>
+      <article class="tile t-card w2 step">
+        <span class="num" aria-hidden="true">3</span>
         <h3>Run it</h3>
         <p>The files are not code-signed, so SmartScreen warns on first run: choose <strong>More info</strong>, then <strong>Run anyway</strong>. The installer works per user in <code>%LOCALAPPDATA%\Programs\Sprig</code> and needs no administrator rights. The zip keeps its data in <code>data\</code> next to <code>sprig.exe</code>.</p>
-      </li>
-    </ol>
-    <p>To make Sprig your default browser, open Settings &gt; General &gt; Default browser.</p>
+      </article>
+
+      <article class="tile t-accent w6">
+        <p>To make Sprig your default browser, open Settings &gt; General &gt; Default browser.</p>
+      </article>
+    </div>
   </section>
 </main>
-
 <footer class="foot">
   <p>Sprig is open source under the <a href="https://github.com/LeanFoundry/sprig-windows/blob/main/LICENSE">MIT License</a> and includes code adapted from evergreen-browser (<a href="https://github.com/LeanFoundry/sprig-windows/blob/main/NOTICE">NOTICE</a>). Build steps are in the <a href="https://github.com/LeanFoundry/sprig-windows#build">README</a>. On Android: <a href="https://leanfoundry.github.io/sprig-android/">Sprig for Android</a>.</p>
-  <p>Pages in the screenshots: <a href="https://en.wikipedia.org/wiki/Sprig">Wikipedia</a> (CC BY-SA 4.0), rust-lang.org, GitHub. Inter font under the <a href="OFL.txt">SIL Open Font License</a>.</p>
+  <p class="credits">Pages in the screenshots: <a href="https://en.wikipedia.org/wiki/Sprig">Wikipedia</a> (CC BY-SA 4.0), rust-lang.org, GitHub. JetBrains Mono and IBM Plex Sans fonts under the SIL Open Font License: <a href="OFL-JetBrainsMono.txt">JetBrains Mono</a>, <a href="OFL-IBMPlexSans.txt">IBM Plex Sans</a>.</p>
 </footer>
+</div>
 </body>
 </html>
