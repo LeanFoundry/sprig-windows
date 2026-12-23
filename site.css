@@ -77,6 +77,11 @@ code{font-size:.88em;font-weight:500;background:var(--tint);border:1px solid var
 .bar{max-width:1320px;margin:0 auto;padding:.5rem 1.5rem;display:flex;align-items:center;gap:1.5rem;min-height:4rem}
 .brand{display:flex;align-items:center;gap:.75rem;color:var(--fg);font:800 1.375rem var(--mono);text-decoration:none;letter-spacing:-.02em}
 .brand:hover{background:none;color:var(--fg)}
+.crumb{display:flex;align-items:center;gap:.6rem;white-space:nowrap}
+.org{color:var(--muted);font:500 .95rem var(--mono);text-decoration:none}
+.org:hover{background:none;color:var(--fg)}
+.org::after{content:"/";margin-left:.6rem}
+@media (max-width:600px){.crumb{flex-direction:column;align-items:flex-start;gap:0}.org{font-size:.78rem;line-height:1.3}.org::after{content:none}}
 .cursor{display:inline-block;width:.6em;height:1.1em;background:var(--accent);margin-left:-.4rem}
 @media (prefers-reduced-motion:no-preference){.cursor{animation:blink 1.1s steps(1) infinite}}
 @keyframes blink{50%{opacity:0}}
