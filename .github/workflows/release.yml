@@ -17,7 +17,7 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check the tag matches Cargo.toml
         run: |
@@ -27,7 +27,9 @@ jobs:
       - uses: msys2/setup-msys2@v2
         id: msys2
         with:
+          # Rust builds x86_64-pc-windows-gnu against MSVCRT, which is what MINGW64 provides.
           msystem: MINGW64
+          suppress-deprecation-warnings: msystem-mingw64
           update: false
           install: mingw-w64-x86_64-gcc
 
