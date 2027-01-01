@@ -183,7 +183,6 @@ impl App {
                 return;
             }
         };
-        self.spaces[si].ext_ids = present.iter().map(|e| e.id.clone()).collect();
         let Some(view) = self.profile_view(si) else { return };
         let records = self.ext.store.records.clone();
         for r in &records {
@@ -210,22 +209,13 @@ impl App {
     }
 
     pub fn on_ext_added(&mut self, space_id: u64, id: String, result: Result<(), String>) {
-        let Some(si) = self.space_index(space_id) else { return };
-        match result {
-            Ok(()) => {
-                self.spaces[si].ext_ids.insert(id);
-            }
-            Err(e) => crate::log(&format!("adding extension {id} failed: {e}")),
+        if self.space_index(space_id).is_none() {
+            return;
+        }
+        if let Err(e) = result {
+            crate::log(&format!("adding extension {id} failed: {e}"));
         }
         self.dirty_state = true;
-    }
-
-    pub fn on_ext_removed(&mut self, space_id: u64, id: String, readd: Option<PathBuf>) {
-        let Some(si) = self.space_index(space_id) else { return };
-        self.spaces[si].ext_ids.remove(&id);
-        if let Some(dir) = readd {
-            self.add_to_space(si, &id, &dir);
-        }
     }
 
     // ---- install ----
@@ -333,19 +323,9 @@ impl App {
             if self.profile_view(si).is_none() {
                 continue;
             }
-            if previous.is_some() && self.spaces[si].ext_ids.contains(&id) {
-                // A new version: take the old folder out of the profile first.
-                let space_id = self.spaces[si].id;
-                let proxy = self.proxy.clone();
-                let (id2, dir2) = (id.clone(), dir.clone());
-                if let Some(view) = self.profile_view(si) {
-                    extensions::remove(view, &id, move |_| {
-                        let _ = proxy.send_event(UserEvent::ExtRemoved { space: space_id, id: id2, readd: Some(dir2) });
-                    });
-                }
-            } else {
-                self.add_to_space(si, &id, &dir);
-            }
+            // A new version goes in over the old one. Removing that first would uninstall it, and the
+            // browser then deletes the extension's settings and logins.
+            self.add_to_space(si, &id, &dir);
         }
         self.reply_to(requester, "extInstall", &json!({ "ok": true, "name": name }));
         self.refresh_settings_pages();
@@ -357,7 +337,6 @@ impl App {
             if let Some(view) = self.profile_view(si) {
                 extensions::remove(view, id, |_| {});
             }
-            self.spaces[si].ext_ids.remove(id);
         }
         if let Some(record) = self.ext.store.remove(id) {
             self.ext.save();

@@ -44,7 +44,6 @@ pub enum UserEvent {
     ExtList { space: u64, result: Result<Vec<sprig_engine::extensions::ExtensionInfo>, String> },
     ExtDownloaded { requester: Option<(u64, TabId)>, id: String, result: Result<(sprig_ext::Manifest, PathBuf), String> },
     ExtAdded { space: u64, id: String, result: Result<(), String> },
-    ExtRemoved { space: u64, id: String, readd: Option<PathBuf> },
     ExtUpdates(Result<Vec<sprig_ext::UpdateInfo>, String>),
     Bench(crate::bench::Request),
     /// A site notification was clicked: bring up the tab that sent it (toast.rs).
@@ -78,8 +77,6 @@ pub struct Space {
     pub views: HashMap<TabId, WebView>,
     pub zoom: HashMap<TabId, f64>,
     pub closed: Vec<sprig_core::session::TabRecord>,
-    /// Extension ids known to be installed in this space's WebView2 profile.
-    pub ext_ids: HashSet<String>,
     pub ext_synced: bool,
     /// Origins whose site answers this space's WebView2 profile has been given since its first
     /// page opened (see `App::store_origin_permissions`).
@@ -645,7 +642,6 @@ impl App {
                 views: HashMap::new(),
                 zoom: HashMap::new(),
                 closed: Vec::new(),
-                ext_ids: HashSet::new(),
                 ext_synced: false,
                 perm_origins: HashSet::new(),
             });
@@ -791,7 +787,6 @@ impl ApplicationHandler<UserEvent> for App {
             }
             UserEvent::ExtDownloaded { requester, id, result } => self.on_ext_downloaded(requester, id, result),
             UserEvent::ExtAdded { space, id, result } => self.on_ext_added(space, id, result),
-            UserEvent::ExtRemoved { space, id, readd } => self.on_ext_removed(space, id, readd),
             UserEvent::ExtUpdates(result) => self.on_ext_updates(result),
             UserEvent::Bench(request) => self.on_bench(request),
             UserEvent::Open { urls, app } => self.open_forwarded(urls, app),

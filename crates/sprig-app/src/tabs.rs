@@ -210,7 +210,6 @@ impl App {
             views: HashMap::new(),
             zoom: HashMap::new(),
             closed: Vec::new(),
-            ext_ids: HashSet::new(),
             ext_synced: false,
             perm_origins: HashSet::new(),
         });
