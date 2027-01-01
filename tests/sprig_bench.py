@@ -8,6 +8,7 @@
 variable, such as dist\\sprig.exe) with SPRIG_PROBE=<world>,
 a throwaway data folder under %LOCALAPPDATA%\\Sprig (<world>) that is deleted first.
 """
+import errno
 import json
 import os
 import shutil
@@ -57,9 +58,21 @@ class Sprig:
                 time.sleep(0.25)
         raise BenchError("Sprig did not answer on " + self.pipe)
 
+    def _open_pipe(self):
+        """The app serves one client at a time. Until it has let go of the last one the pipe is busy,
+        which Python reports as EINVAL."""
+        deadline = time.time() + 5
+        while True:
+            try:
+                return open(self.pipe, "r+b", buffering=0)
+            except OSError as e:
+                if e.errno != errno.EINVAL or time.time() > deadline:
+                    raise
+            time.sleep(0.01)
+
     def call(self, verb, **args):
         request = json.dumps({"verb": verb, **args}) + "\n"
-        with open(self.pipe, "r+b", buffering=0) as f:
+        with self._open_pipe() as f:
             f.write(request.encode())
             line = b""
             while not line.endswith(b"\n"):
