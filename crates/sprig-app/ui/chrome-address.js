@@ -246,7 +246,13 @@
       input.addEventListener('focus', () => input.select());
       input.addEventListener('input', onInput);
       input.addEventListener('keydown', onKey);
-      input.addEventListener('blur', () => { closeSuggest(); revert(); });
+      input.addEventListener('blur', () => {
+        closeSuggest();
+        revert();
+        // When the page takes the keyboard the field stays the strip's focused element. A click on
+        // another tab would then reopen it first, and the widened active tab would take that click.
+        if (document.activeElement === input) input.blur();
+      });
       // clicking the field's padding focuses the input
       field.addEventListener('mousedown', (e) => { if (e.target === field) { e.preventDefault(); input.focus(); } });
 
