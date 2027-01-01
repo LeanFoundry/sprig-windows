@@ -115,9 +115,10 @@ def main():
             check(strip_drag(s, ids[2], 0, -60)[0], "so does a tab pulled up out of the row")
             check(len(windows(s)) == 1, "a tab brought back into its row stays in its window")
 
-            # Dropped below the window, on no window's strip: a new window there.
+            # Dropped on the page, on no window's strip: a new window there. Not below the window: a new
+            # window that does not fit above the taskbar there ends up higher than the drop point.
             w = windows(s)[0]
-            drop = (w["rect"][0] + 300, w["rect"][1] + w["rect"][3] + 120)
+            drop = (w["rect"][0] + 300, w["rect"][1] + 250)
             s.call("tab.drop", id=ids[2], x=drop[0], y=drop[1])
             ws = wait_windows(s, 2)
             new = next(x for x in ws if x["id"] != first)
